@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wysa Insights: weekly and monthly reports</title>
+<meta name="claude:search" content="A product concept for weekly and monthly reports in a mental wellbeing chatbot app, with a clickable phone prototype beside a one-page write-up. Browse past weeks, open a swipeable monthly recap, and see how each report is generated from check-ins. Similar to a year-in-review recap or a weekly wellness summary.">
+<meta name="description" content="A concept for weekly and monthly reports in Wysa, with a working prototype.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span><b>Wysa Insights</b> · Product &amp; Insights Intern take-home, Problem 1 · Nikhil Arora</span>
+  <nav><a href="#writeup">Write-up</a><a href="https://github.com/nikhilarorapm/wysa-insights">Code</a></nav>
+</header>
+
+<main class="stage">
+  <section class="intro">
+    <div class="kicker">Weekly and monthly reports</div>
+    <h1>A 30-second mirror every week. Proof you're changing every month.</h1>
+    <p class="lede">The phone is a working prototype. Every report in it is generated from made-up check-ins by the same rules a real report would use. Tap around, browse past weeks with the arrows, long-press any line.</p>
+
+    <div class="controls">
+      <h5>Jump to</h5>
+      <div class="jumps">
+        <button data-jump="push">Sunday push</button>
+        <button data-jump="2026-12-14">Okay week<small>14 – 20 Dec</small></button>
+        <button data-jump="2026-12-07">Rough week<small>7 – 13 Dec</small></button>
+        <button data-jump="2026-11-23">Crisis week<small>23 – 29 Nov</small></button>
+        <button data-jump="month">November<small>monthly</small></button>
+      </div>
+      <div class="row-ctrl">
+        <button class="toggle" id="notes-toggle" aria-pressed="false">Show design notes</button>
+        <button class="ghostbtn" id="trace-btn">How this report was made</button>
+      </div>
+      <ol class="notes" id="notes-list"></ol>
+    </div>
+    <p class="disclaimer">A concept for a job application. Not made by or affiliated with Wysa. Penguin drawn for this prototype.</p>
+  </section>
+
+  <div class="phone-wrap"><div class="phone"><div id="app"></div></div></div>
+</main>
+
+<article class="writeup" id="writeup">
+
+  <p class="lead">Wysa already builds a weekly progress report from session summaries <span class="tag d">D</span>. I redesigned it, added a monthly report, and gave both a home: a new <b>Insights</b> tab you browse like an archive. It's a tab, not a passing card, because the archive is the point: looking back is what turns weeks into proof.</p>
+  <p class="legend"><span class="tag o">O</span> seen in the app (my screenshots) · <span class="tag d">D</span> documented by Wysa · <span class="tag a">A</span> my assumption</p>
+
+  <h2><span class="num">1</span>The weekly is a mirror. The monthly is proof.</h2>
+  <p>The weekly is a 30-second glance back at your week. The monthly shows what you can't see from inside a single week.</p>
+  <table>
+    <tr><th></th><th>Weekly · Sunday 7 PM</th><th>Monthly · 1st of the month</th></tr>
+    <tr><td>Showing up</td><td>Check-ins by day, with the mood you picked, and a lifetime total that only goes up</td><td>A calendar of the month</td></tr>
+    <tr><td>Your mind</td><td>Topics and feeling words, mirrored back</td><td>How your feeling words shifted from the first week to the last. What keeps coming back, and what faded</td></tr>
+    <tr><td>The insight</td><td>One pattern you wouldn't spot yourself</td><td>The word shift</td></tr>
+    <tr><td>Tools</td><td>What you reached for: body, thoughts, focus</td><td>Your playbook: what you keep going back to</td></tr>
+    <tr><td>Ends with</td><td>One small step and a question to next-Sunday you</td><td>A note to next-month you</td></tr>
+  </table>
+  <p>Grouping tools as body, thoughts and focus comes from Tony Robbins's idea that state follows physiology, focus and language. It maps onto the CBT triangle Wysa already uses.</p>
+
+  <h2><span class="num">2</span>Four bets that make it worth opening</h2>
+  <ol>
+    <li><b>One insight, not ten.</b> Over-delivering means one thing you couldn't have pieced together alone, like your words moving from "overwhelmed, anxious, stuck" to "focused, hopeful". It doesn't mean a longer report.</li>
+    <li><b>Your past self is the proof.</b> The note you write to next-month you comes back at the top of that month's report, with what actually happened: "You opened Plan Your Day on 5 Mondays in November."</li>
+    <li><b>A question, not homework.</b> Each report ends with a question you can journal about or bring to someone you trust.</li>
+    <li><b>Progress is showing up.</b> Mood appears as you logged it. It is never scored or averaged, so a bad week can still make a good report.</li>
+  </ol>
+
+  <h2><span class="num">3</span>How it should feel: the hardest week gets the same screen</h2>
+  <p>People using a wellbeing app rarely string together good weeks. If the screen changes shape after a bad week, the change itself says something is wrong with you. So every week gets the same cards, chart and insight, and only the language shifts. Crisis Help sits in the same place every week, and it's always on Home too <span class="tag o">O</span>.</p>
+  <table class="tone-table">
+    <tr><th></th><th>Okay</th><th>Rough</th><th>Crisis</th></tr>
+    <tr><td>Opens with</td><td>"5 check-ins this week, Niks. That's you showing up for you."</td><td>"Rough week, Niks. You still showed up 3 times."</td><td>"That was a hard week, Niks. You kept coming back, and that matters."</td></tr>
+    <tr><td>Next step</td><td>A tool you already use</td><td>Rest, or grounding</td><td>Talk to Wysa</td></tr>
+    <tr><td>Question</td><td>"What would next-Sunday you thank you for?"</td><td colspan="2">"If a friend had the week you just had, what would you tell them?" People reason more wisely about a friend's problem than their own (<a href="https://pubmed.ncbi.nlm.nih.gov/24916084/">Grossmann &amp; Kross, 2014</a>).</td></tr>
+  </table>
+  <p>Wysa's existing risk detection sets the floor <span class="tag d">D</span>: any flag means crisis wording, with no exceptions. On top of that, the AI judges severity from the week's keywords and moods. Crisis words like "hopeless" are never shown back, and the report never quotes your chats. The footer says so in one line.</p>
+  <p>It's written for the young users who make up most of Wysa's users <span class="tag d">D</span>. That means short lines, numbers as digits, and no therapy jargon or borrowed slang. The penguin carries the personality, and its pose follows the week.</p>
+  <p><b>The risk I'm taking:</b> a chart of low moods in a crisis week could feel like a case file. <b>The stop signal:</b> if people open SOS within 48 hours of a crisis-week report, or leave the app within a minute of opening it, more often than the holdout group, soften the chart on crisis weeks first.</p>
+
+  <h2><span class="num">4</span>No magic: every line traces back to a check-in</h2>
+  <div class="flow">
+    <div><b>Check-ins</b>Start-of-chat mood, topic and feeling keywords, tools used <span class="tag d">D</span></div>
+    <div><b>Read the week</b>The risk flag sets the floor, then the AI reads severity: okay, rough or crisis</div>
+    <div><b>Facts</b>Counts, words, one pattern. Code, not AI</div>
+    <div class="ai"><b>Words</b>The AI writes 3–4 short lines, from de-identified facts only <span class="tag d">D</span></div>
+    <div><b>Checks</b>No crisis words, no "this helped", no labels</div>
+  </div>
+  <p>The AI can only phrase facts that code has already worked out, so every line can be checked. Tap a topic or a day and you see the check-ins it came from. Long-press any line and a hidden "Not quite me" option removes it and logs the error. Each week someone also audits a sample of reports, asking whether every fact is true, whether anything is invented, and whether the tone fits the week.</p>
+  <p><b>An honest gap:</b> Wysa only reads mood at the start of a chat <span class="tag d">D</span>, so the report can't claim a tool "helped". It says "what you reached for" instead. A one-tap mood check after each tool would close this gap, and it's the first thing I'd add.</p>
+  <p>In the prototype, a scoring rule and templates stand in for the AI. The templates also serve as the production fallback. <a href="#" id="trace-link">See a real trace.</a></p>
+
+  <h2><span class="num">5</span>Sunday, 7 PM: why people will open it</h2>
+  <ul>
+    <li><b>Timing.</b> New weeks and new months are when people are most ready to start something (<a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf">Dai, Milkman &amp; Riis, 2014</a>).</li>
+    <li><b>Push</b>, for people who turned reminders on <span class="tag d">D</span>: "Your week with Wysa is ready. One thing stood out." It's curious enough to tap and reveals nothing on a lock screen. Hard weeks drop the teaser.</li>
+    <li><b>In the app:</b> a dot on the Insights tab, plus a card in "For your day" on Home <span class="tag o">O</span>.</li>
+    <li><b>Read to the end:</b> the first line is about you, each card takes one glance, and the last card asks you something.</li>
+  </ul>
+
+  <h2><span class="num">6</span>Proving it works, not just that it was opened</h2>
+  <p>Opens only prove the push worked. The real test is whether the report sends people back to doing something for themselves. To measure that, hold out 10% of eligible users (3+ check-ins a week) for 8 weeks; they keep today's report, so nobody loses anything they have now. Baselines come from 2 weeks of today's report. Median 30-day retention in mental health apps is 3.3% (<a href="https://www.jmir.org/2019/9/e14567">Baumel et al., 2019</a>), so small lifts matter.</p>
+  <table>
+    <tr><th>Metric</th><th>Target <span class="tag a">A</span></th></tr>
+    <tr><td>Report → action</td><td>25% of views lead to the step, the question or a chat within 48 hours, and beat the holdout</td></tr>
+    <tr><td>Week-8 return</td><td>+3 points over the holdout</td></tr>
+    <tr><td>Read to the end</td><td>60% of opened reports reach the question</td></tr>
+    <tr><td>Guardrails</td><td>SOS within 48 hours no higher than the holdout. Fewer than 3 "Not quite me" flags per 100 lines. 95%+ of audited reports pass</td></tr>
+  </table>
+  <p><b>Where it breaks:</b> the funnel runs push sent → opened → read to the end → action, so a weak result points at the timing, the content or the ending. <b>Before any of this:</b> show the okay-week and crisis-week reports to 5 users. That is the cheapest test of the riskiest call.</p>
+  <p><b>What Wysa learns:</b> the lines users flag show where the AI misreads people, and the playbooks show which Library tools people actually keep using.</p>
+
+  <div class="callout warm">
+    <h4>Assumptions</h4>
+    <ul>
+      <li>The weekly report in Wysa's policy reaches consumer users, and the pipeline can read risk flags.</li>
+      <li>Going back to a tool is a fair sign that it's useful. Wysa's feeling keywords are specific enough to compare across weeks.</li>
+      <li>Reports are free. The next step only points to tools you've already opened, because most Library tools are behind Premium <span class="tag o">O</span>. Crisis Help is never behind a paywall.</li>
+      <li>Delivery times, metric targets and the penguin's lines.</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">7</span>What I chose not to build</h2>
+  <p>I left out three things: share cards, because even "41 check-ins" outs you as a mental health app user; quoting your own words, because that would break Wysa's de-identified pipeline; and a Premium-only monthly, which should wait until the free report has earned trust.</p>
+
+  <h2><span class="num">8</span>How I used AI</h2>
+  <p>I used Claude as a working partner. It researched Wysa's policy, FAQ and store pages, comparable apps (Waking Up, Whoop, Strava, How We Feel) and the papers cited here. It also drafted the write-up with me, wrote the prototype code and its test data, and checked drafts against a list of pitfalls I set. Early on I asked Gemini for ideas. I treated all of it as a first draft: I made the product calls, rejected several suggestions, and grounded the design in my own screenshots of the Wysa app.</p>
+
+  <footer>Nikhil Arora · December 2026 · <a href="https://github.com/nikhilarorapm/wysa-insights">github.com/nikhilarorapm/wysa-insights</a> · Not affiliated with Wysa.</footer>
+</article>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <button class="x" data-close-modal aria-label="Close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
