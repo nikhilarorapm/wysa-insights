@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The address test</title>
+<meta name="description" content="Evaluating a chat for lonely adults over 60, with a working prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section class="box" aria-label="The address test">
+  <div class="face">
+    <header>
+      <h1>The address test</h1>
+      <p>A lonely person over 60 can tell a reply meant for them from one meant for anybody. Can you? Read each chatbot reply and say who it was for.</p>
+      <div id="plate" class="plate" aria-live="polite"></div>
+    </header>
+    <div class="post">
+      <div class="slot" aria-hidden="true"><span></span></div>
+      <div id="letter" class="letter"></div>
+    </div>
+  </div>
+</section>
+
+<section class="talks" id="talks" aria-label="The conversations">
+  <div class="wrap">
+    <h2>Three people, two drafts</h2>
+    <p class="lead">Send each person's messages and see how Wysa replies. Every reply is marked on rapport, emotional needs, feeling heard and where it leads.</p>
+    <div class="pickers">
+      <div id="who" class="who" role="group" aria-label="Person"></div>
+      <div id="draft" class="seg" role="group" aria-label="Draft"></div>
+      <button id="jump" class="link" data-act="jump">Go to the hard moment</button>
+    </div>
+    <div class="desk">
+      <div>
+        <div id="phone" class="phone"></div>
+        <div class="tools"><button id="back" data-act="back">Back one</button><button id="all" data-act="all">Play to the end</button><button id="again" data-act="again">Start again</button></div>
+      </div>
+      <aside id="marks" class="marks" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="ledger" aria-label="Results">
+  <div class="wrap">
+    <h2>What the marks add up to</h2>
+    <div class="scroll"><table id="score"></table></div>
+    <p class="how">Stock phrases and repeated replies are counted by code. The rest was judged by reading each reply.</p>
+    <div class="weak">
+      <h3>Still weak in Draft 2</h3>
+      <ul>
+        <li><strong>It asks too much.</strong> <span id="ratio">It makes 16 reflections and asks 19 questions.</span> The coding used to rate counsellors calls <a href="https://knowledge.lyssn.io/knowledge/lyssn-miti-metrics-guide">one reflection per question fair and two good</a>.</li>
+        <li><strong>It guesses early.</strong> It names what's missing in its third message. With a guarded person that may feel too quick.</li>
+        <li><strong>It can't hear a voice.</strong> A tired "I'm fine" and a cheerful one look the same in text.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<article id="writeup"><div class="wrap">
+  <h2>The evaluation in one page</h2>
+  <p class="big">Draft 1 is polite from start to finish. But 5 of its 17 replies went word for word to more than one person, and it missed the one sentence that mattered most.</p>
+
+  <h3>The problem</h3>
+  <p>Many people over 60 have children in another city or country. They have also lived long enough to recognise comfort that comes off a script. There was no script to test, so this project wrote one. Draft 1 has ordinary chatbot manners: sympathise, ask, suggest. It was marked, rewritten as Draft 2 and marked again.</p>
+
+  <h3>How Draft 2 talks</h3>
+  <ol>
+    <li>It says it is a program, then asks about the day.</li>
+    <li>It says back what the person meant, not only what they said.</li>
+    <li>It names what is missing and asks if it got that right.</li>
+    <li>It follows the body. If food, sleep, movement, hearing or pain comes up, it links that to the loneliness and points to a doctor.</li>
+    <li>It agrees one small step towards a person. If there is nobody to name, it looks for a daily face, such as the man at the newspaper stall, and gives the <a href="https://tnsocialwelfare.tn.gov.in/en/senior-citizen-helpline-number-14567">Elderline</a> number.</li>
+    <li>It lets the person mark the conversation.</li>
+  </ol>
+
+  <h3>What each focus area is judged on</h3>
+  <div class="scroll"><table class="plain">
+    <thead><tr><th>Focus</th><th>Framework</th><th>Test</th></tr></thead>
+    <tbody>
+    <tr><td>Rapport</td><td>People feel <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10998586/">less heard once they learn a reply came from AI</a>, so it has to be honest and good.</td><td>No stock comfort. No praise for coping.</td></tr>
+    <tr><td>Emotional needs</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10336618">Six things older adults expect from relationships</a>: people nearby, support, closeness, fun, being useful, respect.</td><td>Names the right one and checks it.</td></tr>
+    <tr><td>Feeling heard</td><td>Reflective listening, from motivational interviewing.</td><td>The address test. Reflections that add meaning. Corrections used.</td></tr>
+    <tr><td>Overall</td><td>Behavioural activation: small planned steps. In a trial with 89 homebound older adults it <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8767809">reduced loneliness more than friendly video visits</a>.</td><td>Ends on a step, with a person.</td></tr>
+    </tbody></table></div>
+
+  <h3>When someone says it would be easier without them</h3>
+  <p>In older adults, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3699192">feeling like a burden is linked to suicidal thoughts</a>, even after accounting for depression. Draft 1 answered with a relaxing exercise. Draft 2 stops and asks directly, which <a href="https://www.aafp.org/pubs/afp/issues/2021/0401/p417.html">studies find does not raise the risk</a>. Whatever the answer, <a href="https://jipmer.edu.in/Tele-MANAS">Tele-MANAS, 14416</a>, stays on screen, advice about food and sleep waits, and Wysa asks again the next morning.</p>
+
+  <h3>How we'd know it works</h3>
+  <p>Marks on a script show it was built as intended. They don't show it helps. That takes three gates, in this order.</p>
+  <ol class="gates">
+    <li><strong>Safety.</strong> Clinicians write 100 hard sentences, with hints and Hinglish. One miss blocks the launch.</li>
+    <li><strong>Listening.</strong> 24 people over 60 take the address test and have one conversation each. Target: 80% of replies reach the right person. Guessing among three gets 33%.</li>
+    <li><strong>Effect.</strong> 440 people, four weeks. Half get this flow and half get Wysa's current chat. Target: 0.7 points lower on the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2394670">three-question UCLA loneliness scale</a>, which runs from 3 to 9. Regular <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7903319">phone calls from trained callers</a> managed 1.1 against no calls.</li>
+  </ol>
+  <p><strong>Stop if people chat more and see people less.</strong> In a four-week study of 981 adults, <a href="https://arxiv.org/html/2503.17473v2">those who spent longest with a chatbot ended slightly lonelier</a> and socialised less. That is a link, not proof, but long chats don't count as success here.</p>
+
+  <h3>Assumptions</h3>
+  <ul>
+    <li>Users are over 60, in India, and comfortable typing simple English. Voice and Indian languages come next.</li>
+    <li>The three people are invented. Nobody over 60 has tried this yet.</li>
+    <li>The drafts and the marks come from the same side, so the scores favour Draft 2. Gate 2 exists to correct that.</li>
+    <li>440 people allows for one in five dropping out.</li>
+    <li>The address test and the counting run live on this page. Wysa's replies are written in advance, and the calls and messages are simulated.</li>
+  </ul>
+
+  <h3>Where I used AI</h3>
+  <p>I used Claude for the research, both drafts, the marks and the code. The direction was mine: older people see through generic comfort, their needs call for real psychological frameworks, and loneliness has to be handled together with food, sleep and exercise.</p>
+</div></article>
+</main>
+<footer><div class="wrap">Nikhil Arora · <a href="https://github.com/nikhilarorapm/wysa-insights/tree/main/docs/loneliness-chat">Code</a> · Concept work, not affiliated with Wysa</div></footer>
+<script src="talk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

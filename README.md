@@ -49,3 +49,15 @@ A second assignment: moving a 200-room hostel from keys to app locks in one week
 Files are in `docs/hostel-lock-swap/`. `engine.js` holds the rules for which key works, rollback, and the go or hold check. `app.js` draws the door, the phones and the warden's desk. Locks, messages, people and numbers are simulated.
 
 `node --test tests/hostel-lock-swap.test.js` checks that every mix of failures leaves a way in and a way out.
+
+---
+
+# The address test
+
+A third assignment: evaluating a chat for lonely adults over 60 on rapport, emotional needs, feeling heard and overall effect.
+
+**Live:** https://nikhilarorapm.github.io/wysa-insights/loneliness-chat/ (prototype and write-up on one page)
+
+Files are in `docs/loneliness-chat/`. `talk.js` holds both drafts of the conversation, the marks on every reply and the counting. `app.js` draws the letterbox, the phone and the results. The people are invented, and replies, calls and messages are simulated.
+
+`node --test tests/loneliness-chat.test.js` checks that every route after a suicidal hint keeps the helpline on screen and ends with a check the next morning, and that the numbers in the write-up match the count.
