@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The hostel lock swap</title>
+<meta name="description" content="Moving a 200-room hostel from keys to app locks in one weekend, with a working prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@500;600;700&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section class="show" aria-label="Prototype">
+  <header class="top">
+    <h1>The hostel lock swap</h1>
+    <p>200 rooms move from keys to app locks in one weekend, with students living there. Step through the weekend, or break something at 2 a.m. and see who still gets in. <a href="#plan">Read the plan</a></p>
+  </header>
+  <nav id="stages" class="stages" aria-label="Moments in the weekend"></nav>
+  <div id="faults" class="faults"></div>
+  <div id="views" class="seg views"></div>
+  <div id="stage" class="stage" data-view="student">
+    <div class="student"><div id="scene"></div>
+      <div class="hand"><div id="whose" class="seg"></div><div id="phone" class="phone" aria-live="polite"></div></div></div>
+    <div id="desk" class="desk"></div>
+  </div>
+  <p class="sim">Sample hostel and people. <button id="reset" data-act="reset">Start over</button></p>
+</section>
+
+<article id="plan">
+  <h2>The problem</h2>
+  <p>I came back to my hostel after a semester break and found I had left my keys at home. The warden had to break my lock. It happened a lot.</p>
+  <p>App locks fix that. They also bring a new risk. A lost key shuts out one student, but one bad night for the system could shut out 200 rooms.</p>
+
+  <h2>The rule</h2>
+  <p><strong>A room is finished only when its student has opened the door five ways with the internet off:</strong> by phone, by PIN, with the warden's key, by hand from inside, and with the old lock. The old lock stays on the door for 14 days. If a room fails the test, it stays on the old lock.</p>
+
+  <h2>The weekend</h2>
+  <div class="wide"><table>
+    <thead><tr><th>When</th><th>What happens</th></tr></thead>
+    <tbody>
+    <tr><td>Two weeks before</td><td>Choose a semester-break weekend, when fewer students are in. Get the fire officer's sign-off. Cover every corridor with cameras. Ask each student: here, away with a key left at the desk, or wait for me.</td></tr>
+    <tr><td>Friday, 4 to 9 PM</td><td>Floor 1 only, 50 rooms. No work after 9 PM.</td></tr>
+    <tr><td>Saturday, 2 AM</td><td>We switch the app off on purpose and check that floor 1 can still get in.</td></tr>
+    <tr><td>Saturday, 8 AM</td><td>The chief warden decides: go or hold. If more than 2 locks died, floors 2 to 4 wait.</td></tr>
+    <tr><td>Saturday and Sunday</td><td>Floors 2 and 3, then floor 4. A fire drill closes the weekend.</td></tr>
+    </tbody></table></div>
+  <p>A room with nobody in it is opened only if the student left a key and agreed. A senior staff member and a student representative stand by, on camera. The rest wait.</p>
+
+  <h2>If it breaks at 2 a.m.</h2>
+  <div class="wide"><table>
+    <thead><tr><th>What fails</th><th>How the student gets in</th></tr></thead>
+    <tbody>
+    <tr><td>App or internet</td><td>Phone key, as usual. It works over Bluetooth.</td></tr>
+    <tr><td>Phone</td><td>PIN on the keypad.</td></tr>
+    <tr><td>The lock itself</td><td>The warden's metal key, within 10 minutes.</td></tr>
+    <tr><td>A whole floor</td><td>The warden's key, then that floor goes back to its old locks the same night.</td></tr>
+    </tbody></table></div>
+  <p>The phone key and PIN run on the same battery and circuit, so they can die together. The metal key is the real backup. In 2017 a <a href="https://threatpost.com/smart-locks-bricked-by-bad-update">faulty update disabled more than 500 LockState smart locks</a>, and the physical key was what still worked. Automatic updates stay off here.</p>
+
+  <h2>Fire and security</h2>
+  <ul>
+    <li><strong>Getting out never needs power.</strong> The inside handle is mechanical. India's building code requires exit doors to <a href="https://flamekite.com/blog/fire-exit-rules">open from inside without a key</a>, and every room here does too. Stair and exit doors are not touched.</li>
+    <li><strong>Each floor has its own warden's key.</strong> A stolen key exposes 50 rooms, not 200. It is sealed, two people sign for it, and the student sees every use.</li>
+    <li><strong>Cameras watch corridors, never rooms.</strong></li>
+    <li><strong>Door records belong to the student.</strong> They are deleted after 30 days. An investigation needs two people, a written reason, and notice to the student. For students under 18, the <a href="https://www.infofacility.com/laws/dpdp-rules-2025/fourth-schedule">data protection rules on children</a> apply from May 2027.</li>
+  </ul>
+
+  <h2>Keeping people with us</h2>
+  <div class="wide"><table>
+    <thead><tr><th>Who</th><th>Main worry</th><th>What they get</th></tr></thead>
+    <tbody>
+    <tr><td>Students</td><td>Being locked out or watched</td><td>A time slot, a test at their own door, a private door record</td></tr>
+    <tr><td>Wardens</td><td>Being blamed at 2 a.m.</td><td>A practice run, a second person on duty, and the authority to send a floor back</td></tr>
+    <tr><td>Parents</td><td>Safety</td><td>Messages before, after and in any emergency, and a phone number. No entry times: a room lock is not an attendance register.</td></tr>
+    </tbody></table></div>
+
+  <h2>How we'll know it worked</h2>
+  <p>Before starting, count the lockouts and broken locks in the warden's register for the last two terms. Then aim for no broken locks, and every locked-out student inside within 10 minutes at any hour. Compare with another hostel on campus that still uses keys over the same weeks.</p>
+  <p>One door that won't open from inside stops everything. If students put their own padlocks back on, they don't trust the new lock.</p>
+
+  <h2>Assumptions</h2>
+  <ul>
+    <li>Four floors of 50 rooms. Eight two-person crews take about 40 minutes a room.</li>
+    <li>The door has space for the new lock beside the old one, and the lock has a metal key override. Floor 1 will test both.</li>
+    <li>The local fire authority has the final word on the lock and on drilling the doors.</li>
+    <li>In the prototype, the rules for keys, rollback and the go or hold check are working code. The locks, messages, people and numbers are simulated.</li>
+  </ul>
+
+  <h2>Where I used AI</h2>
+  <p>I used Claude to research the rules, draft the plan and this page, and write the code. The starting points were mine: the lockout I lived through, a master key held by the warden, corridor cameras, a semester-break weekend with a senior person in charge, and keeping students, wardens and parents informed. Claude suggested the Bluetooth key, the PIN and the inside handle, and I agreed to them. It also proposed the five-way test, the 14-day overlap, the go or hold check and private door records.</p>
+</article>
+</main>
+<footer>Nikhil Arora · <a href="https://github.com/nikhilarorapm/wysa-insights/tree/main/docs/hostel-lock-swap">Code</a></footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
