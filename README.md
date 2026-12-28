@@ -37,3 +37,15 @@ node --test tests/*.test.js
 The tests check the rules the design depends on: a risk flag always means crisis wording, every week gets the same cards, crisis words are never shown back, no causal claims, and the next step only points to tools the user has already opened.
 
 Not affiliated with Wysa.
+
+---
+
+# The hostel lock swap
+
+A second assignment: moving a 200-room hostel from keys to app locks in one weekend.
+
+**Live:** https://nikhilarorapm.github.io/wysa-insights/hostel-lock-swap/ (prototype and write-up on one page)
+
+Files are in `docs/hostel-lock-swap/`. `engine.js` holds the rules for which key works, rollback, and the go or hold check. `app.js` draws the door, the phones and the warden's desk. Locks, messages, people and numbers are simulated.
+
+`node --test tests/hostel-lock-swap.test.js` checks that every mix of failures leaves a way in and a way out.
